@@ -12,10 +12,22 @@ def test_no_even_numbers():
 
 # complete the following test methods
 def test_not_a_list():
-    ### YOUR CODE HERE ###
+    try:
+        max_even_squared('apple')
+        assert False, "Expected an exception but none was raised"
+    except TypeError as e:              # <-- Fehlertyp in max_even_squared.py prüfen!
+        assert "not a list" in str(e)          # <-- exakten Text aus raise ...("...") eintragen!
 
 def test_non_integer_in_list():
-    ### YOUR CODE HERE ###
+    try:
+        max_even_squared([1, 3, 'apple'])
+        assert False, "Expected an exception but none was raised"
+    except TypeError as e:              # <-- Fehlertyp in max_even_squared.py prüfen!
+        assert "only integers are allowed" in str(e)          # <-- exakten Text aus raise ...("...") eintragen!
 
 def test_empty_list():
-    ### YOUR CODE HERE ###
+    try:
+        max_even_squared([])
+        assert False, "Expected an exception but none was raised"
+    except ValueError as e:             # <-- Fehlertyp in max_even_squared.py prüfen!
+        assert "no even numbers found" in str(e)          # <-- exakten Text aus raise ...("...") eintragen!
